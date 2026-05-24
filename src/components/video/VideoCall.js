@@ -191,7 +191,7 @@ export default function VideoCall({ callState, onEnd, socket, currentUser }) {
           autoPlay
           playsInline
           muted
-          className={`w-full h-full object-cover ${isVideoOff ? "opacity-0" : ""}`}
+          className={`w-full h-full object-cover scale-x-100 ${isVideoOff ? "opacity-0" : ""}`}
         />
         {isVideoOff && (
           <div className="absolute inset-0 bg-gray-800 flex items-center justify-center">
