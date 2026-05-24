@@ -191,6 +191,7 @@ export default function VideoCall({ callState, onEnd, socket, currentUser }) {
           autoPlay
           playsInline
           muted
+          style={{ transform: "scaleX(1)" }}
           className={`w-full h-full object-cover scale-x-100 ${isVideoOff ? "opacity-0" : ""}`}
         />
         {isVideoOff && (

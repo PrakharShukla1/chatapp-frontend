@@ -371,7 +371,7 @@ export default function ChatWindow({
         );
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden dark:bg-dark-chat bg-light-chat">
+    <div className="flex flex-col h-[100dvh] overflow-hidden dark:bg-dark-chat bg-light-chat">
 
       {/* Header */}
       <div className="sticky top-0 z-30 bg-white dark:bg-dark-chat">
@@ -407,7 +407,7 @@ export default function ChatWindow({
       )}
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-2">
+    <div className="flex-1 overflow-y-auto px-2 min-h-0">
 
         <MessageList
           messages={messages}
