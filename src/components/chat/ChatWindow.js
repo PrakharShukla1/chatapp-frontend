@@ -371,18 +371,22 @@ export default function ChatWindow({
         );
 
   return (
-    <div className="flex flex-col h-full dark:bg-dark-chat bg-light-chat">
+    <div className="flex flex-col h-screen overflow-hidden dark:bg-dark-chat bg-light-chat">
 
       {/* Header */}
-      <ChatHeader
-        conversation={conversation}
-        otherUser={otherUser}
-        onBack={onBack}
-        onSearch={() =>
-          setSearchOpen((prev) => !prev)
-        }
-        onStartCall={onStartCall}
-      />
+      <div className="sticky top-0 z-30 bg-white dark:bg-dark-chat">
+
+        <ChatHeader
+          conversation={conversation}
+          otherUser={otherUser}
+          onBack={onBack}
+          onSearch={() =>
+            setSearchOpen((prev) => !prev)
+          }
+          onStartCall={onStartCall}
+        />
+
+      </div>
 
       {/* Search */}
       {searchOpen && (
@@ -403,7 +407,7 @@ export default function ChatWindow({
       )}
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto px-2">
 
         <MessageList
           messages={messages}
@@ -421,14 +425,18 @@ export default function ChatWindow({
       </div>
 
       {/* Input */}
-      <MessageInput
-        onSend={sendMessage}
-        onTyping={handleTyping}
-        editingMessage={editingMessage}
-        onCancelEdit={() =>
-          setEditingMessage(null)
-        }
-      />
+      <div className="sticky bottom-0 z-30 bg-white dark:bg-dark-chat">
+
+        <MessageInput
+          onSend={sendMessage}
+          onTyping={handleTyping}
+          editingMessage={editingMessage}
+          onCancelEdit={() =>
+            setEditingMessage(null)
+          }
+        />
+
+      </div>
 
     </div>
   );
